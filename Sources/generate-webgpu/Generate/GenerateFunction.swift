@@ -96,7 +96,7 @@ fileprivate func generateRequestOverloads(function: FunctionType) -> String {
             if functionArgs.count > 0 {
                 functionParams
             }
-            "callback: @escaping (\(resultType)) -> Void"
+            "callback: @escaping @Sendable (\(resultType)) -> Void"
         }
         
         let functionCallArgs = commaSeparated {

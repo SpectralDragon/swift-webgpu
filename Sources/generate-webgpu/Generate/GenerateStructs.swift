@@ -16,6 +16,7 @@ func generateStructs(model: Model) -> String {
                 if type.chained == .in {
                     "Chained"
                 }
+                "@unchecked Sendable"
             }
             
             availability(of: type)
@@ -66,7 +67,7 @@ func generateStructs(model: Model) -> String {
                     ""
 
                     // TODO: This may be unsafe for certain structs - add some conditional logic
-                    "public static var zero = \(type.swiftName)(cValue: \(type.cName)())"
+                    "public static let zero = \(type.swiftName)(cValue: \(type.cName)())"
                     ""
                 }
                 

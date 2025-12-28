@@ -1,4 +1,4 @@
-// swift-tools-version:5.5
+// swift-tools-version:6.2
 
 import PackageDescription
 
@@ -18,19 +18,34 @@ let package = Package(
         .package(url: "https://github.com/SwiftGFX/SwiftMath", from: "3.3.0") // for demos only
     ],
     targets: [
-        .systemLibrary(
+        .binaryTarget(
+			name: "DawnLib",
+			url:
+				"https://github.com/adobe/swan/releases/download/dawn-chromium-canary-145.0.7591.0/dawn-chromium-canary-145.0.7591.0-release.zip",
+			checksum: "54097cc610bd8f2d853c03b95733229f59cec5e45028da05945b46c3714495b1"
+		),
+        .target(
             name: "CWebGPU",
-            pkgConfig: "webgpu"
+            dependencies: [
+                "DawnLib"
+            ],
+            publicHeadersPath: "."
         ),
         .target(
             name: "WebGPU",
-            dependencies: ["CWebGPU"],
-            plugins: [.plugin(name: "GenerateWebGPUPlugin")]
+            dependencies: [
+                "CWebGPU",
+                "GenerateWebGPUPlugin",
+                "DawnLib"
+            ],
+            // plugins: [
+            //     .plugin(name: "GenerateWebGPUPlugin")
+            // ]
         ),
         
         .target(
             name: "CDawnNative",
-            dependencies: ["CWebGPU"]
+            dependencies: ["CWebGPU", "DawnLib"]
         ),
         .target(
             name: "DawnNative",
@@ -39,12 +54,17 @@ let package = Package(
         
         .executableTarget(
             name: "generate-webgpu",
-            dependencies: [.product(name: "ArgumentParser", package: "swift-argument-parser")]
+            dependencies: [
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+                "DawnLib"
+            ]
         ),
         .plugin(
             name: "GenerateWebGPUPlugin",
             capability: .buildTool(),
-            dependencies: ["generate-webgpu"]
+            dependencies: [
+                "generate-webgpu"
+            ]
         ),
         
         .systemLibrary(
@@ -56,7 +76,7 @@ let package = Package(
         ),
         .target(
             name: "WindowUtils",
-            dependencies: ["WebGPU", "CGLFW"],
+            dependencies: ["WebGPU"],
             path: "Demos/WindowUtils"
         ),
         

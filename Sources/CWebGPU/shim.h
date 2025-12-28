@@ -3,4 +3,5 @@
 #include <stdint.h>
 #define UINT64_MAX 18446744073709551615ULL
 
-#include <webgpu/webgpu.h>
+// #include <webgpu/webgpu.h>
+#include "dawn/webgpu.h"

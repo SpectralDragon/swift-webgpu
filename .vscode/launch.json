@@ -1,0 +1,124 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug generate-webgpu",
+            "target": "generate-webgpu",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug generate-webgpu"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release generate-webgpu",
+            "target": "generate-webgpu",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release generate-webgpu"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug DemoTriangle",
+            "target": "DemoTriangle",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DemoTriangle"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release DemoTriangle",
+            "target": "DemoTriangle",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DemoTriangle"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug DemoInfo",
+            "target": "DemoInfo",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DemoInfo"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release DemoInfo",
+            "target": "DemoInfo",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DemoInfo"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug DemoCube",
+            "target": "DemoCube",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DemoCube"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release DemoCube",
+            "target": "DemoCube",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DemoCube"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug DemoClearColor",
+            "target": "DemoClearColor",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DemoClearColor"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release DemoClearColor",
+            "target": "DemoClearColor",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DemoClearColor"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Debug DemoBoids",
+            "target": "DemoBoids",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DemoBoids"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-webgpu}",
+            "name": "Release DemoBoids",
+            "target": "DemoBoids",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DemoBoids"
+        }
+    ]
+}

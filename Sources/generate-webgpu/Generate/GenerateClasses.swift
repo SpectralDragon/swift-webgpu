@@ -5,7 +5,7 @@ func generateClasses(model: Model) -> String {
         
         for type in model.types(of: ObjectType.self) {
             availability(of: type)
-            block("public class \(type.swiftName): ConvertibleFromC, ConvertibleToCWithClosure") {
+            block("public class \(type.swiftName): ConvertibleFromC, ConvertibleToCWithClosure, @unchecked Sendable") {
                 "typealias CType = \(type.cName)?"
                 
                 "private let handle: \(type.cName)"

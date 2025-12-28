@@ -5,7 +5,7 @@ func generateEnums(model: Model) -> String {
         
         for type in model.types(of: EnumType.self) {
             availability(of: type)
-            block("public enum \(type.swiftName): \(type.cName).RawValue, ConvertibleFromC, ConvertibleToC") {
+            block("public enum \(type.swiftName): \(type.cName).RawValue, ConvertibleFromC, ConvertibleToC, @unchecked Sendable") {
                 "typealias CType = \(type.cName)"
                 ""
                 
